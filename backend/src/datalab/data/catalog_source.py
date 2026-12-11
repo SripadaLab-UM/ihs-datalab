@@ -12,6 +12,14 @@ one no query runs. In order, DataLab reads:
 3. DataLab's own folder, `<data_dir>/catalog` (practice DataLab builds its
    own there: autocatalog.py).
 
+The knowledge base's catalog is an export, refreshed by hand, so a table
+added to the database later isn't in it. Outside practice, and unless the
+settings name a catalog folder, DataLab also reads the database's own catalog
+views (metadata only; catalog_gaps.py does it once a day) and adds what the
+knowledge base doesn't have yet: whole tables, and new columns of tables it
+has (`fill_from_database`). The knowledge base's wins wherever both have
+something, and `gaps` says what came from the database.
+
 So an install whose settings never named a catalog folder finds the one in
 the knowledge base once it's synced: at startup if the clone is there (the
 installers sync it before DataLab first starts), and after each sync in the
@@ -43,7 +51,7 @@ from pathlib import Path
 from typing import Literal
 
 from datalab.config import Settings
-from datalab.data.catalog import MAX_TABLE_BYTES, Catalog, shown_name
+from datalab.data.catalog import MAX_TABLE_BYTES, Catalog, Gaps, fill_gaps, shown_name
 from datalab.repos.git import Clone, GitError, clone_path, git_executable
 
 log = logging.getLogger(__name__)
@@ -111,6 +119,56 @@ class CatalogSource:
         self.skipped: list[str] = []
         # Why there's no catalog, for Settings (signed in): may name folders.
         self.detail: str | None = None
+        # The catalog as last read from where it comes from, and the
+        # database's own as last read (fill_from_database): the catalog is
+        # the first with the gaps the second fills (`gaps`).
+        self._read_last: Catalog | None = None
+        self._database: Catalog | None = None
+        self.gaps = Gaps()
+        # When the database's catalog was last read (UTC, ISO 8601).
+        self.database_read_at: str | None = None
+
+    @property
+    def fills_from_database(self) -> bool:
+        """Whether the database's own catalog fills the gaps here: not on
+        practice (it builds its own from its database, autocatalog.py), and
+        not when the settings name a catalog folder (the maintainer's)."""
+        settings = self._settings
+        return (
+            settings.profile != "practice"
+            and settings.catalog_dir is None
+            and settings.oracle is not None
+        )
+
+    def fill_from_database(self, database: Catalog, read_at: str) -> Gaps:
+        """The database's own catalog, just read (outside any lock: it's a
+        round trip): fill the gaps of the one read from its source with it.
+        What it added."""
+        if not self.fills_from_database:
+            return Gaps()
+        with self._held(wait=True):
+            self._database = database
+            self.database_read_at = read_at
+            self._publish()
+            return self.gaps
+
+    def _publish(self) -> None:
+        """The catalog: the one read last, with the database's filling its
+        gaps. With no tables in either, the catalog keeps what it had."""
+        base = self._read_last if self._read_last is not None else Catalog([])
+        if self._database is not None:
+            merged, self.gaps = fill_gaps(base, self._database)
+        else:
+            merged, self.gaps = base, Gaps()
+        if len(merged):
+            self.catalog.replace(merged)
+            self.catalog.missing = None
+            if self.gaps.tables or self.gaps.columns:
+                log.info(
+                    "The database has %d tables and %d columns the catalog read didn't: added.",
+                    len(self.gaps.tables),
+                    self.gaps.columns,
+                )
 
     @contextlib.contextmanager
     def _held(self, *, wait: bool) -> Iterator[bool]:
@@ -183,9 +241,13 @@ class CatalogSource:
         self._next_try = self._clock() + RETRY_SECONDS
         if found is not None:
             catalog, origin, head = found
-            self.catalog.replace(catalog)
-            self.catalog.missing = None
+            self._read_last = catalog
+            self._publish()
             self.origin, self.head, self.detail = origin, head, None
+        elif self._database is not None:
+            # Nothing read from its source (not synced yet, unreadable): the
+            # database's own catalog still lets queries be checked.
+            self._publish()
             log.info("Read the catalog (%s): %d tables and views.", origin, len(catalog))
         return len(self.catalog) > 0
 

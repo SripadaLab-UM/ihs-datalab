@@ -55,6 +55,7 @@ from datalab.data.access_log import AccessLog
 from datalab.data.agent_tools import AgentTokenMiddleware, build_agent_tools
 from datalab.data.autocatalog import CatalogAutoBuild, CatalogState
 from datalab.data.catalog import Catalog
+from datalab.data.catalog_gaps import CatalogGapFill
 from datalab.data.catalog_source import CatalogSource, Origin
 from datalab.data.oracle import ExtractResult, OracleDatabase, QueryFailed
 from datalab.data.service import Database, DataService
@@ -151,6 +152,13 @@ def create_app(
             settings, catalog, lazy.build_catalog, on_built=access_log.record_catalog_build
         )
         if lazy is not None and loads_catalog
+        else None
+    )
+    # The real DataLab: what the database has that the knowledge base's
+    # catalog doesn't yet, read once a day (catalog_gaps.py).
+    gap_fill = (
+        CatalogGapFill(catalog_source, lazy.build_catalog)
+        if lazy is not None and catalog_source is not None and catalog_source.fills_from_database
         else None
     )
     data = DataService(
@@ -301,6 +309,8 @@ def create_app(
         if practice_database is not None:
             # In the background: pages open while it starts, and say so.
             practice_database.start()
+        if gap_fill is not None:
+            gap_fill.start()
         reaper = asyncio.create_task(sessions.reap_idle_forever())
         # Support reports still waiting to reach the lab's repository: tried once.
         retrying = asyncio.create_task(asyncio.to_thread(support_router.retry_pending))  # type: ignore[attr-defined]
@@ -308,6 +318,8 @@ def create_app(
             yield
         reaper.cancel()
         retrying.cancel()
+        if gap_fill is not None:
+            gap_fill.stop()
         if building is not None:
             building.cancel()
         await sessions.close_all()
@@ -560,6 +572,16 @@ def create_app(
             tables=len(catalog),
             detail=catalog_problem(settings, catalog, catalog_build, catalog_source),
             source=catalog_source.expected if catalog_source is not None else None,
+            from_database=(
+                DatabaseGapsOut(
+                    tables=catalog_source.gaps.tables,
+                    columns=catalog_source.gaps.columns,
+                    read_at=catalog_source.database_read_at,
+                    problem=gap_fill.problem,
+                )
+                if gap_fill is not None and catalog_source is not None
+                else None
+            ),
         )
 
     def activity() -> SessionActivityOut:
@@ -690,6 +712,13 @@ def catalog_auto_build(
     return CatalogAutoBuild(catalog, catalog_folder(settings), build, on_built=on_built)
 
 
+class DatabaseGapsOut(BaseModel):
+    tables: list[str]
+    columns: int
+    read_at: str | None
+    problem: str | None
+
+
 class CatalogStatusOut(BaseModel):
     state: CatalogState
     tables: int
@@ -699,6 +728,11 @@ class CatalogStatusOut(BaseModel):
     # Where it comes from here: the settings' catalog_dir, the knowledge
     # base's clone, or DataLab's own folder (catalog_source.py).
     source: Origin | None = None
+    # The real DataLab: tables (SCHEMA.TABLE) and columns the database has that
+    # the knowledge base's catalog doesn't yet, added from the database's own
+    # catalog (catalog_gaps.py); when that was last read; why the last read
+    # failed, if it did. None where the database doesn't fill the gaps.
+    from_database: DatabaseGapsOut | None = None
 
 
 def catalog_state(catalog: Catalog, build: CatalogAutoBuild | None) -> CatalogState:

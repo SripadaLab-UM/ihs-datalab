@@ -171,3 +171,9 @@ by check; it opens by itself when a check finds a problem. See
 Which DataLab this is (practice or real), its version, and the catalog, with
 **Copy diagnostics**: a report for the maintainer with versions and check
 results, and no data, keys or passwords.
+
+The catalog comes from the knowledge base. The real DataLab also checks the
+database's own list of tables when it starts and once a day, so a table
+added to the database since the knowledge base was last refreshed can still
+be queried. When it finds any, About says how many: ask the maintainer to
+refresh the knowledge base's catalog, so they get its descriptions too.
