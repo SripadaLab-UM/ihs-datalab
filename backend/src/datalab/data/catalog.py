@@ -341,6 +341,56 @@ class Catalog:
         return cls(list(tables.values()))
 
 
+@dataclass
+class Gaps:
+    """What the database has that the knowledge base's catalog doesn't yet."""
+
+    tables: list[str] = field(default_factory=list)  # SCHEMA.TABLE
+    columns: int = 0  # new columns of tables both have
+
+
+def fill_gaps(base: Catalog, database: Catalog) -> tuple[Catalog, Gaps]:
+    """`base` (the knowledge base's catalog), with what `database` (the
+    database's own catalog views, read for the allowed schemas) has and it
+    doesn't: whole tables, and columns of tables both have. `base` wins
+    wherever both have something (its comments and types are the lab's).
+    Names that a catalog file couldn't hold are left out, as they would be
+    from the knowledge base (`_table_from_file`): a bare name the catalog
+    calls a column passes the SQL check."""
+    gaps = Gaps()
+    tables = {key: table for key, table in base._tables.items()}
+    for key, table in sorted(database._tables.items()):
+        if not all(_PLAIN_NAME.fullmatch(n) and len(n.encode()) <= MAX_NAME_BYTES for n in key):
+            continue
+        columns = [
+            c
+            for c in table.columns
+            if _column_name_problem(c.name) is None and c.name not in BUILT_IN_NAMES
+        ]
+        have = tables.get(key)
+        if have is None:
+            key_columns = [k for k in table.primary_key if any(c.name == k for c in columns)]
+            tables[key] = TableInfo(
+                table.schema, table.name, table.type, table.comment, columns, key_columns
+            )
+            gaps.tables.append(table.qualified_name)
+            continue
+        known = {c.name for c in have.columns}
+        new = [c for c in columns if c.name not in known]
+        if new:
+            tables[key] = TableInfo(
+                have.schema,
+                have.name,
+                have.type,
+                have.comment,
+                have.columns + new,
+                have.primary_key,
+            )
+            gaps.columns += len(new)
+    merged = Catalog(list(tables.values()))
+    return merged, gaps
+
+
 def shown_name(name: str) -> str:
     """A file or column name from the lab's repo, safe to log or show: as it
     is if it's plain text, else as a Python string literal."""

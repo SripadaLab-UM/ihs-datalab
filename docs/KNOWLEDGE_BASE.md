@@ -53,7 +53,10 @@ decisions/           lab decisions with reasons, e.g. "Oura excluded from
 papers/              short summaries of lab papers, with DOI
 generated/schema/    Oracle catalog metadata (tables, columns, types, comments),
                      one folder per cohort schema (IHS_2017 … IHS_2026),
-                     refreshed by DataLab. Metadata only, never values
+                     refreshed by hand with `datalab catalog
+                     --from-database`. Metadata only, never values.
+                     Tables added since are read from the database
+                     itself until then (Settings → About lists them)
 generated/drift.md   cross-year differences: tables and columns added,
                      removed, or renamed between cohorts
 skills/              lab skills, one folder each (skills/<name>/SKILL.md): the
