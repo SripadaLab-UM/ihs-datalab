@@ -364,7 +364,7 @@ it("More: on a narrow window it holds Export folders and GitHub, hidden from 2xl
   vi.mocked(githubApi.status).mockResolvedValue({
     available: true,
     signed_in: true,
-    account: { login: "yfang", name: null },
+    account: { login: "pat-tester", name: null },
     message: null,
     repos: [],
   } as never);
@@ -372,7 +372,7 @@ it("More: on a narrow window it holds Export folders and GitHub, hidden from 2xl
   fireEvent.click(screen.getByRole("button", { name: "More" }));
   const folders = screen.getByRole("menuitem", { name: "Export folders…" });
   expect(folders.parentElement).toHaveClass("2xl:hidden");
-  const github = await screen.findByRole("menuitem", { name: /GitHub: yfang/ });
+  const github = await screen.findByRole("menuitem", { name: /GitHub: pat-tester/ });
   expect(github).toHaveAttribute("href", "/settings/connections#connection-github");
   expect(github.parentElement).toHaveClass("2xl:hidden");
   // Feedback and Appearance show at every width.

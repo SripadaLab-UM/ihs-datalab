@@ -39,7 +39,7 @@ from tests.kb_fixtures import Remote, git
 
 TOKEN = "ghu_test_access_token_0123456789"
 REFRESH = "ghr_test_refresh_token_0123456789"
-ME = Account("yfang", 42, "Yu Fang")
+ME = Account("pat-tester", 42, "Pat Tester")
 DIGEST = "sha256:" + "a" * 64
 
 STEPS_R = "weekly_steps <- function(x) {\n  x\n}\n"
@@ -248,7 +248,7 @@ def test_without_a_clone_the_copy_says_so_and_nothing_is_proposed(lab):
 def test_status_sync_and_browsing(lab):
     status = lab.client.get("/api/pipelines/status").json()
     assert (status["repo"], status["signed_in"]) == ("not cloned", True)
-    assert status["account"] == {"login": "yfang", "name": "Yu Fang"}
+    assert status["account"] == {"login": "pat-tester", "name": "Pat Tester"}
     assert lab.client.get("/api/pipelines/files").json()["files"] == []
     synced(lab)
     tree = lab.client.get("/api/pipelines/files").json()
@@ -267,7 +267,7 @@ def test_missing_access_says_whom_to_ask(lab, tmp_path):
     lab.pipelines._repo().clone.remote = str(tmp_path / "not-there.git")
     status = lab.client.post("/api/pipelines/sync").json()
     assert status["repo"] == "no access"
-    assert "@yfang" in status["message"] and "Ask Ali" in status["message"]
+    assert "@pat-tester" in status["message"] and "Ask Ali" in status["message"]
 
 
 def test_not_configured_in_practice(tmp_path, github_keychain):
@@ -452,7 +452,7 @@ def test_save_and_share_tests_first_then_pushes_exactly_that_change(lab):
     assert done["status"] == "saved", done
     assert lab.remote.show("ihsDataR/R/steps.R") == NEW_STEPS.rstrip("\n")
     [line] = lab.remote.log("%an <%ae>|%s")[:1]
-    assert line == "Yu Fang <42+yfang@users.noreply.github.com>|Pipelines: steps.R"
+    assert line == "Pat Tester <42+pat-tester@users.noreply.github.com>|Pipelines: steps.R"
     body = lab.remote.log("%B")
     assert f"DataLab-Proposal: {proposal.id}" in "\n".join(body)
     assert f"DataLab-Tests: {done['result']['test']}" in "\n".join(body)

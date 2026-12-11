@@ -32,7 +32,7 @@ from datalab.sessions.store import ConversationStore
 from datalab.sessions.tokens import SessionTokens
 from tests.kb_fixtures import FITBIT, MIDNIGHT, Remote
 
-ME = Account("yfang", 42, "Yu Fang")
+ME = Account("pat-tester", 42, "Pat Tester")
 
 
 @dataclass
@@ -186,7 +186,7 @@ def test_a_person_may_change_status_but_datalab_stamps_who_reviewed(lab):
     today = time.strftime("%Y-%m-%d")
     # Kept as the person wrote it (not keep_status), stamped as the person saving.
     assert "status: reviewed" in result["shared"]
-    assert f"reviewed_by: yfang\nreviewed_on: {today}" in result["shared"]
+    assert f"reviewed_by: pat-tester\nreviewed_on: {today}" in result["shared"]
     assert "someone-else" not in result["shared"]
     assert any("from draft to reviewed" in n for n in result["notes"])
     assert any("reviewed_by is set by DataLab" in n for n in result["notes"])
@@ -196,7 +196,7 @@ def test_a_person_may_change_status_but_datalab_stamps_who_reviewed(lab):
     assert response.json()["status"] == "saved"
     on_github = lab.remote.show("qc/midnight-sleep.md")
     assert "status: reviewed" in on_github
-    assert f"reviewed_by: yfang\nreviewed_on: {today}" in on_github
+    assert f"reviewed_by: pat-tester\nreviewed_on: {today}" in on_github
     assert "someone-else" not in on_github
     # An agent's proposal still can't: keep_status keeps the base's.
     assert "status: draft" in kb.agents_text("qc/x.md", reviewed, MIDNIGHT)
@@ -247,7 +247,7 @@ def test_save_and_share_goes_through_the_existing_flow(lab, monkeypatch):
     assert saved["status"] == "saved", saved["result"]
     [request] = calls
     assert request.strict and request.base == started and request.proposal_id == edit["id"]
-    assert request.reviewer == "yfang" and list(request.files) == ["sources/fitbit.md"]
+    assert request.reviewer == "pat-tester" and list(request.files) == ["sources/fitbit.md"]
     assert saved["commit"] == lab.remote.head() and lab.remote.log("%P")[0] == started
     message = "\n".join(lab.remote.log("%B"))
     assert f"DataLab-Edit: {edit['id']}" in message and "DataLab-Conversation" not in message
@@ -383,7 +383,7 @@ def test_a_suggestion_with_participant_like_data_is_refused(lab):
     base = {"page": "sources/fitbit.md", "title": "Zero-step days", "reason": "r"}
     for text in (
         "Participant P12345 on 2025-03-02 had 0 steps.",
-        "Contact jane.doe@umich.edu about this.",
+        "Contact jane.doe@example.edu about this.",
         "Only 3 participants had this, n = 3.",
         "| id | steps |\n|---|---|\n" + "".join(f"| {i} | {i * 7} |\n" for i in range(8)),
     ):

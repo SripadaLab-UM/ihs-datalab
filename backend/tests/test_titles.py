@@ -131,7 +131,7 @@ async def test_shutdown_stops_titles_still_being_written():
     [
         ("Sleep for P-0001 on 2025-03-14", "Sleep"),
         ("IHS2025_00123 mood (P-0001)", "mood"),
-        ("Email jane.doe@umich.edu about 03/14/2025 visit", "Email about visit"),
+        ("Email jane.doe@example.edu about 03/14/2025 visit", "Email about visit"),
         ("MRN 12345678 steps", "steps"),
         ("Mood on March 14th, 2025", "Mood"),
         ("Heart rate, 14 Mar 2025, participant A1B2C3", "Heart rate, participant"),
@@ -215,7 +215,7 @@ async def test_a_model_title_naming_a_participant_is_scrubbed():
 
 
 def test_the_fallback_is_scrubbed():
-    assert fallback_title("Pull jane@umich.edu and P-0001 steps. Thanks") == "Pull and steps"
+    assert fallback_title("Pull jane@example.edu and P-0001 steps. Thanks") == "Pull and steps"
     assert fallback_title("P-0001?") == "New conversation"
     # A lone connecting word is no title.
     assert fallback_title("P-0001 on 2025-03-14?") == "New conversation"

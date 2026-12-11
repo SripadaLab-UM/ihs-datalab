@@ -82,7 +82,7 @@ limitations:
   - Oura isn't included in 2025 (see decisions/oura-steps-2025).
 related: [sources/fitbit, sources/garmin, qc/midnight-spanning-sleep]
 cohorts: [2024, 2025]    # which years this page applies to
-reviewed_by: yfang       # filled in by DataLab when a person saves; agents can't set it
+reviewed_by: pat-tester  # filled in by DataLab when a person saves; agents can't set it
 reviewed_on: 2026-09-26
 ---
 

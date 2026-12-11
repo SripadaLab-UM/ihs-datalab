@@ -42,7 +42,7 @@ const status: PipelinesStatus = {
   repo: "in sync",
   name: "SripadaLab-UM/ihs-pipelines",
   signed_in: true,
-  account: { login: "yfang", name: "Yu Fang" },
+  account: { login: "pat-tester", name: "Pat Tester" },
   head: "abc1234def",
   last_sync: "2026-09-27T10:00:00+00:00",
   last_error: null,
@@ -294,7 +294,7 @@ it("says how each ending went: saved as a commit, or why nothing was shared", as
     detail({
       status: "saved",
       commit: "5eed5eed99",
-      decided_by: "yfang",
+      decided_by: "pat-tester",
       test: passed,
       result: { state: "saved", message: "Saved and shared with the lab.", findings: [], conflicts: [], after_rebase: false },
     }),
@@ -305,7 +305,7 @@ it("says how each ending went: saved as a commit, or why nothing was shared", as
     </QueryClientProvider>,
   );
   expect(await screen.findByRole("status")).toHaveTextContent(
-    "Saved and shared with the lab. It's commit 5eed5ee on main, saved by @yfang.",
+    "Saved and shared with the lab. It's commit 5eed5ee on main, saved by @pat-tester.",
   );
   expect(screen.queryByRole("button", { name: "Save & share" })).toBeNull();
   view.unmount();

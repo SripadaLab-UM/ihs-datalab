@@ -37,7 +37,7 @@ from tests.kb_fixtures import FITBIT, MIDNIGHT, Remote, git, page
 
 TOKEN = "ghu_test_access_token_0123456789"
 REFRESH = "ghr_test_refresh_token_0123456789"
-ME = Account("yfang", 42, "Yu Fang")
+ME = Account("pat-tester", 42, "Pat Tester")
 
 
 @dataclass
@@ -194,7 +194,7 @@ def test_without_a_clone_the_copy_says_so_and_nothing_is_proposed(lab):
 def test_status_says_where_the_clone_is(lab):
     status = lab.client.get("/api/knowledge/status").json()
     assert (status["repo"], status["signed_in"]) == ("not cloned", True)
-    assert status["account"] == {"login": "yfang", "name": "Yu Fang"}
+    assert status["account"] == {"login": "pat-tester", "name": "Pat Tester"}
     synced(lab)
     lab.remote.write({"qc/x.md": b"x"}, "Someone else")
     lab.knowledge.clone.fetch()
@@ -209,7 +209,7 @@ def test_missing_access_says_whom_to_ask(lab, tmp_path):
     lab.github["repo_status"] = 404
     status = lab.client.post("/api/knowledge/sync").json()
     assert status["repo"] == "no access"
-    assert "@yfang" in status["message"] and "Ask Ali" in status["message"]
+    assert "@pat-tester" in status["message"] and "Ask Ali" in status["message"]
 
 
 def test_sign_in_routes(lab):
@@ -228,7 +228,7 @@ def test_edits_are_proposed_and_what_cant_be_is_refused_with_reasons(lab):
     synced(lab)
     cid = conversation(lab)
     agent_fitbit = FITBIT.replace("Wear time isn't recorded.", "Wear time is in 2025 only.")
-    agent_fitbit = agent_fitbit.replace("reviewed_by: yfang", "reviewed_by: codex")
+    agent_fitbit = agent_fitbit.replace("reviewed_by: pat-tester", "reviewed_by: codex")
     proposal = turn(
         lab,
         cid,
@@ -349,7 +349,7 @@ def test_save_and_share_pushes_exactly_the_reviewed_change_as_the_person(lab):
     commit, rest = line.split(" ", 1)
     parent, author, subject = rest.split("|")
     assert commit == detail["proposal"]["commit"] and parent == started
-    assert author == "Yu Fang <42+yfang@users.noreply.github.com>"
+    assert author == "Pat Tester <42+pat-tester@users.noreply.github.com>"
     assert subject == "Knowledge: qc/wear-time, sources/fitbit"
     message = lab.remote.log("%B")
     assert f"DataLab-Conversation: {cid}" in "\n".join(message)
@@ -357,7 +357,7 @@ def test_save_and_share_pushes_exactly_the_reviewed_change_as_the_person(lab):
     shared = lab.remote.show("sources/fitbit.md")
     assert "Wear time is in 2025 only." in shared
     today = time.strftime("%Y-%m-%d")
-    assert f"reviewed_by: yfang\nreviewed_on: {today}" in shared  # a reviewed page
+    assert f"reviewed_by: pat-tester\nreviewed_on: {today}" in shared  # a reviewed page
     assert "reviewed_by" not in lab.remote.show("qc/wear-time.md")  # a draft
     assert "[wear-time](qc/wear-time.md)" in lab.remote.show("index.md")
     [update] = events(lab, cid, "kb_proposal_updated")
@@ -768,7 +768,7 @@ def test_review_fields_only_ever_come_from_datalab(lab):
         {"sources/fitbit.md": FITBIT.replace("isn't recorded.", "isn't kept.").encode()}, "Theirs"
     )
     assert accept(lab, proposal)["proposal"]["status"] == "conflict"
-    resolution = ours.replace("reviewed_by: yfang", "reviewed_by: mallory").replace(
+    resolution = ours.replace("reviewed_by: pat-tester", "reviewed_by: mallory").replace(
         "reviewed_on: 2026-09-01", "reviewed_on: 2020-01-01"
     )
     lab.client.put(
@@ -779,7 +779,7 @@ def test_review_fields_only_ever_come_from_datalab(lab):
     assert done["status"] == "saved", done["result"]
     shared = lab.remote.show("sources/fitbit.md")
     assert "mallory" not in shared and "2020-01-01" not in shared
-    assert f"reviewed_by: yfang\nreviewed_on: {time.strftime('%Y-%m-%d')}" in shared
+    assert f"reviewed_by: pat-tester\nreviewed_on: {time.strftime('%Y-%m-%d')}" in shared
 
 
 def test_only_a_person_changes_a_pages_status(lab):
@@ -824,7 +824,7 @@ def test_only_a_person_changes_a_pages_status(lab):
     )
     assert accept(lab, again)["proposal"]["status"] == "saved"
     shared = lab.remote.show("qc/wear-time.md")
-    assert "status: reviewed" in shared and "reviewed_by: yfang" in shared
+    assert "status: reviewed" in shared and "reviewed_by: pat-tester" in shared
 
 
 def test_a_second_status_or_review_line_cant_slip_through_save_and_share(lab):

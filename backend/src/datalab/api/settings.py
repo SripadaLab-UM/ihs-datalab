@@ -329,7 +329,7 @@ class UpdatesOut(BaseModel):
 
 
 class FeedbackContactOut(BaseModel):
-    # The lab's `repos.access_contact` as written ("Ali <ali@umich.edu>"), if set.
+    # The lab's `repos.access_contact` as written ("Ali <ali@example.edu>"), if set.
     contact: str | None
     # The email address in it, for a mailto: link; None when there isn't one.
     email: str | None

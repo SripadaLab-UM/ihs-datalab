@@ -38,10 +38,10 @@ beforeEach(() => {
 });
 
 it("shows who is signed in, linking to Settings → Connections", async () => {
-  vi.mocked(githubApi.status).mockResolvedValue(status({ signed_in: true, account: { login: "yfang", name: "Yu Fang" } }));
+  vi.mocked(githubApi.status).mockResolvedValue(status({ signed_in: true, account: { login: "pat-tester", name: "Pat Tester" } }));
   show();
-  const link = await screen.findByRole("link", { name: "GitHub: signed in as yfang" });
-  expect(link.textContent).toBe("yfang");
+  const link = await screen.findByRole("link", { name: "GitHub: signed in as pat-tester" });
+  expect(link.textContent).toBe("pat-tester");
   expect(link.getAttribute("href")).toBe("/settings/connections#connection-github");
 });
 

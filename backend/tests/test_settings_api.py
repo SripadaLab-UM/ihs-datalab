@@ -1043,12 +1043,12 @@ def test_feedback_goes_to_the_labs_contact_and_the_address_in_it(tmp_path, keych
         profile="real",
         data_dir=tmp_path / "data",
         oracle=LAB_ORACLE,
-        repos=RepoSettings(access_contact="Ali, the DataLab maintainer <ali.m@umich.edu>"),
+        repos=RepoSettings(access_contact="Ali, the DataLab maintainer <ali.m@example.edu>"),
     )
     shown = Harness(settings).client.get("/api/settings/feedback-contact").json()
     assert shown == {
-        "contact": "Ali, the DataLab maintainer <ali.m@umich.edu>",
-        "email": "ali.m@umich.edu",
+        "contact": "Ali, the DataLab maintainer <ali.m@example.edu>",
+        "email": "ali.m@example.edu",
     }
 
 

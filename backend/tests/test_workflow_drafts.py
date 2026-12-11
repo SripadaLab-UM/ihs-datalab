@@ -515,7 +515,7 @@ def test_with_the_pipelines_repo_it_is_saved_with_save_and_share(lab, shared):
     assert done["commit"] == lab.remote.head() != before
     # Authored and committed as the person.
     [line] = lab.remote.log("%an <%ae>|%cn <%ce>|%s")[:1]
-    me = "Yu Fang <42+yfang@users.noreply.github.com>"
+    me = "Pat Tester <42+pat-tester@users.noreply.github.com>"
     assert line == f"{me}|{me}|Workflows: steps_by_device.yaml"
     message = "\n".join(lab.remote.log("%B"))
     assert "DataLab-Workflow-From: SQL Playground" in message

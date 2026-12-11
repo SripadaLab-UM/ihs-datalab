@@ -53,7 +53,7 @@ const checked = (text: string, more: Partial<KbEditCheck> = {}): KbEditCheck => 
 }); // prettier-ignore
 const status = (more: Partial<KnowledgeStatus> = {}): KnowledgeStatus => ({
   available: true, repo: "in sync", name: "SripadaLab-UM/ihs-knowledge", signed_in: true,
-  account: { login: "yfang", name: "Yu Fang" }, head: "abc1234", last_sync: new Date().toISOString(),
+  account: { login: "pat-tester", name: "Pat Tester" }, head: "abc1234", last_sync: new Date().toISOString(),
   last_error: null, ahead: 0, behind: 0, message: null, ...more,
 }); // prettier-ignore
 const entry = (path: string, place: string): KbEntry => ({
@@ -169,7 +169,7 @@ it("checks the text as it's typed, and shows what the check found in place", asy
 
 it("previews the page as the viewer shows it, and reviews the changes against where it started", async () => {
   vi.mocked(knowledgeApi.checkEdit).mockImplementation(async (_id, text) =>
-    checked(text, { shared: text.replace("status: reviewed", "status: reviewed\nreviewed_by: yfang"), body: "\n# Fitbit\n\nWear time: 2025.\n", notes: ["You're changing its status from draft to reviewed."] }),
+    checked(text, { shared: text.replace("status: reviewed", "status: reviewed\nreviewed_by: pat-tester"), body: "\n# Fitbit\n\nWear time: 2025.\n", notes: ["You're changing its status from draft to reviewed."] }),
   ); // prettier-ignore
   editor();
   await screen.findByLabelText("sources/fitbit.md: its Markdown and front matter");
@@ -179,7 +179,7 @@ it("previews the page as the viewer shows it, and reviews the changes against wh
   await waitFor(() => expect(preview.textContent).toContain("Wear time: 2025."));
   expect(screen.getByRole("heading", { name: "fitbit" })).toBeTruthy(); // the front matter, as facts
   fireEvent.click(screen.getByRole("tab", { name: "Review changes" }));
-  await waitFor(() => expect(screen.getByTestId("diff-modified").textContent).toContain("reviewed_by: yfang"));
+  await waitFor(() => expect(screen.getByTestId("diff-modified").textContent).toContain("reviewed_by: pat-tester"));
   expect(screen.getByTestId("diff-original").textContent).toBe(FITBIT);
   expect(screen.getByText("You're changing its status from draft to reviewed.")).toBeTruthy();
 });

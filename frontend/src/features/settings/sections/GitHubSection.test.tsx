@@ -23,7 +23,7 @@ vi.mock("@/features/toolbar/SessionMenu", () => ({ useSignOut: () => useMutation
 
 const KB = { area: "knowledge" as const, name: "SripadaLab-UM/ihs-knowledge" };
 const PIPES = { area: "pipelines" as const, name: "SripadaLab-UM/ihs-pipelines" };
-const me = { login: "yfang", name: "Yu Fang" };
+const me = { login: "pat-tester", name: "Pat Tester" };
 const github = (more: Partial<GitHubStatus> = {}): GitHubStatus => ({
   available: true, message: null, signed_in: false, account: null, repos: [KB], ...more,
 }); // prettier-ignore
@@ -137,7 +137,7 @@ it("signs in with the device flow: the code, GitHub's page, polling, then a sync
   expect(githubApi.pollSignIn).toHaveBeenCalledTimes(2);
   await waitFor(() => expect(knowledgeApi.sync).toHaveBeenCalled());
   expect(pipelinesApi.sync).toHaveBeenCalled();
-  expect(await screen.findByText("Yu Fang")).toBeTruthy();
+  expect(await screen.findByText("Pat Tester")).toBeTruthy();
   expect(screen.getAllByText("up to date")).toHaveLength(2);
 });
 
@@ -185,8 +185,8 @@ it("shows who's signed in, the repo's state, and signs out", async () => {
   vi.mocked(githubApi.signIn).mockResolvedValue({ ...out, state: "signed in", account: me });
   vi.mocked(githubApi.signOut).mockResolvedValue(out);
   show();
-  expect(await screen.findByText("Yu Fang")).toBeTruthy();
-  expect(screen.getByText("@yfang")).toBeTruthy();
+  expect(await screen.findByText("Pat Tester")).toBeTruthy();
+  expect(screen.getByText("@pat-tester")).toBeTruthy();
   expect(await screen.findByText("synced 5 minutes ago")).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: "Sync the knowledge base" }));
   await waitFor(() => expect(knowledgeApi.sync).toHaveBeenCalled());
@@ -200,7 +200,7 @@ it("says whom to ask when GitHub won't let this account in", async () => {
   vi.mocked(knowledgeApi.status).mockResolvedValue({
     ...signedIn,
     repo: "no access",
-    message: "GitHub says your GitHub account (@yfang) can't open SripadaLab-UM/ihs-knowledge. Ask Ali to add you to the datalab-users team in SripadaLab-UM, then press Sync.",
+    message: "GitHub says your GitHub account (@pat-tester) can't open SripadaLab-UM/ihs-knowledge. Ask Ali to add you to the datalab-users team in SripadaLab-UM, then press Sync.",
   });
   show();
   expect(await screen.findByText("no access")).toBeTruthy();

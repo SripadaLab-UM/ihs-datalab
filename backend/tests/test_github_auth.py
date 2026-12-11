@@ -67,7 +67,7 @@ class FakeGitHub:
             return httpx.Response(200, json=answer if answer != "ok" else self._issue())
         if request.url.path == "/user":
             assert request.headers["authorization"] == f"Bearer ghu_access_{self.issued}"
-            return httpx.Response(200, json={"login": "yfang", "id": 42, "name": "Yu Fang"})
+            return httpx.Response(200, json={"login": "pat-tester", "id": 42, "name": "Pat Tester"})
         if request.url.path == "/repos/SripadaLab-UM/ihs-knowledge":
             return httpx.Response(
                 self.repo_status, json={"permissions": {"push": True, "pull": True}}
@@ -133,8 +133,8 @@ def test_the_device_flow_signs_in_and_keeps_the_tokens_in_the_keychain(
     clock.now += 5
     done = auth.poll()
     assert done.state == "signed in"
-    assert done.account == Account("yfang", 42, "Yu Fang")
-    assert done.account.email == "42+yfang@users.noreply.github.com"
+    assert done.account == Account("pat-tester", 42, "Pat Tester")
+    assert done.account.email == "42+pat-tester@users.noreply.github.com"
     tokens = saved(github_keychain)
     assert tokens["access_token"] == "ghu_access_1"
     assert tokens["refresh_token"] == "ghr_refresh_1"
@@ -197,7 +197,7 @@ def test_refreshing_rotates_both_tokens_and_saves_them_before_use(
     assert auth.access_token() == "ghu_access_2"
     tokens = saved(github_keychain)
     assert (tokens["access_token"], tokens["refresh_token"]) == ("ghu_access_2", "ghr_refresh_2")
-    assert tokens["account"]["login"] == "yfang"  # who signed in is kept
+    assert tokens["account"]["login"] == "pat-tester"  # who signed in is kept
     clock.now += 8 * 3600
     assert auth.access_token() == "ghu_access_3"
     assert saved(github_keychain)["refresh_token"] == "ghr_refresh_3"
@@ -247,8 +247,8 @@ def test_missing_access_is_a_404_from_the_repository(auth, github, clock):
     assert auth.repo_access("SripadaLab-UM/ihs-knowledge") == "write"
     github.repo_status = 404
     assert auth.repo_access("SripadaLab-UM/ihs-knowledge") == "none"
-    message = access_message("SripadaLab-UM/ihs-knowledge", "yfang", "Ali")
-    assert "@yfang" in message and "Ask Ali" in message and "datalab-users" in message
+    message = access_message("SripadaLab-UM/ihs-knowledge", "pat-tester", "Ali")
+    assert "@pat-tester" in message and "Ask Ali" in message and "datalab-users" in message
 
 
 def test_tokens_that_cant_be_read_count_as_signed_out(github_keychain):

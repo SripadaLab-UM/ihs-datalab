@@ -20,7 +20,7 @@ limitations:
   - Wear time isn't recorded.
 related: [qc/midnight-sleep]
 cohorts: [2025]
-reviewed_by: yfang
+reviewed_by: pat-tester
 reviewed_on: 2026-09-01
 ---
 

@@ -75,7 +75,7 @@ def test_signing_in_in_the_terminal(data_dir, auth, github, capsys):
     assert cli.main(["github", "sign-in", "--no-browser"]) == commands.FAILED
     out = capsys.readouterr().out
     assert "open https://github.com/login/device and enter the code ABCD-1234" in out
-    assert "Signed in to GitHub as @yfang." in out
+    assert "Signed in to GitHub as @pat-tester." in out
     assert "can't open SripadaLab-UM/ihs-pipelines" in out
     assert "Ask Ali, the DataLab maintainer to add you" in out
     assert "then run: datalab repos sync" in out
@@ -89,7 +89,7 @@ def test_signing_in_when_already_signed_in(data_dir, auth, github, capsys):
     assert cli.main(["github", "sign-in", "--no-browser"]) == commands.DONE
     capsys.readouterr()
     assert cli.main(["github", "sign-in"]) == commands.DONE
-    assert "Already signed in to GitHub as @yfang." in capsys.readouterr().out
+    assert "Already signed in to GitHub as @pat-tester." in capsys.readouterr().out
 
 
 @pytest.mark.parametrize(

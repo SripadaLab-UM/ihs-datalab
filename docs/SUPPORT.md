@@ -167,7 +167,7 @@ repository.
    ```toml
    [repos]
    client_id = "…"                        # the GitHub App, already there
-   access_contact = "Ali <ali@umich.edu>" # whom to email, already there
+   access_contact = "Ali <ali@example.edu>" # whom to email, already there
    support = "SripadaLab-UM/ihs-support"
    ```
 
