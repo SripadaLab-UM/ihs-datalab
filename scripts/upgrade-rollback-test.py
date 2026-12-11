@@ -165,8 +165,11 @@ def run(ref: str, scratch: Path) -> None:
 
 
 def released_refs(ref: str) -> list[str]:
-    """Every v* tag with migrations, and the release being upgraded from."""
-    tags = git("tag", "--list", "v*").split()
+    """Every v* tag with migrations on this commit's line, and the release
+    being upgraded from. Tags on another line aren't this line's releases:
+    v0.3.0-beta.14 and .15 were cut from main, then withdrawn, and the
+    desktop line (desktop-0.3) never had their migrations."""
+    tags = git("tag", "--list", "v*", "--merged", "HEAD").split()
     with_migrations = [t for t in tags if git("ls-tree", f"{t}:{MIGRATIONS}", check=False)]
     return sorted({*with_migrations, ref})
 
