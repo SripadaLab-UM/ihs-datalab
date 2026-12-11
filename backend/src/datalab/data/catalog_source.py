@@ -244,11 +244,11 @@ class CatalogSource:
             self._read_last = catalog
             self._publish()
             self.origin, self.head, self.detail = origin, head, None
+            log.info("Read the catalog (%s): %d tables and views.", origin, len(catalog))
         elif self._database is not None:
             # Nothing read from its source (not synced yet, unreadable): the
             # database's own catalog still lets queries be checked.
             self._publish()
-            log.info("Read the catalog (%s): %d tables and views.", origin, len(catalog))
         return len(self.catalog) > 0
 
     def _read(self) -> tuple[Catalog, Origin, str | None] | None:
