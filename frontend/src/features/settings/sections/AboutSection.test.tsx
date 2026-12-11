@@ -35,3 +35,30 @@ it("asks for nothing more once the catalog has tables", () => {
   expect(screen.getByText("12 tables and views")).toBeTruthy();
   expect(api.catalogStatus).not.toHaveBeenCalled();
 });
+
+it("says which tables came from the database rather than the knowledge base", async () => {
+  vi.mocked(api.catalogStatus).mockResolvedValue({
+    state: "ready",
+    tables: 940,
+    detail: null,
+    from_database: {
+      tables: ["IHS_2026.GH_SLEEP", "IHS_2026.GH_TS_STEPS"],
+      columns: 0,
+      read_at: "2026-12-11T12:00:00+00:00",
+      problem: null,
+    },
+  });
+  render(wrap(<AboutSection health={{ ...health, profile: "real", catalog_tables: 940, catalog_state: "ready" }} />));
+  expect(await screen.findByText(/2 tables come from the database/)).toBeTruthy();
+});
+
+it("says when the database's own catalog couldn't be read", async () => {
+  vi.mocked(api.catalogStatus).mockResolvedValue({
+    state: "ready",
+    tables: 909,
+    detail: null,
+    from_database: { tables: [], columns: 0, read_at: null, problem: "OSError: no route to host" },
+  });
+  render(wrap(<AboutSection health={{ ...health, profile: "real", catalog_tables: 909, catalog_state: "ready" }} />));
+  expect(await screen.findByText(/no route to host/)).toBeTruthy();
+});

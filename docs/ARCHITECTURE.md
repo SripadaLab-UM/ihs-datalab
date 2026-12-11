@@ -473,7 +473,12 @@ own slot, and the shared modules offer extension points:
   with no restart (`data/catalog_source.py`). With none, every query is
   refused, saying what's missing and how to fix it. The knowledge base's
   `main` is therefore a trust input for the SQL check, relying on its branch
-  protection (SAFETY.md, "Every column must be a real column"). Practice DataLab, which
+  protection (SAFETY.md, "Every column must be a real column"). The real
+  DataLab also reads the database's own catalog views at startup and once a
+  day, and adds the tables and columns the knowledge base's export doesn't
+  have yet; the knowledge base wins where both have something
+  (`data/catalog_gaps.py`, `fill_gaps` in `data/catalog.py`; listed in
+  Settings → About and `/api/catalog/status`). Practice DataLab, which
   names no catalog folder, builds its own in `<data_dir>/catalog` from the synthetic database's catalog views the
   first time it connects (metadata only; `data/autocatalog.py`). To rebuild
   it, delete `<data_dir>/catalog` and start DataLab again.

@@ -253,6 +253,18 @@ access. It never gains it.
     as Oracle's no-argument built-ins (`USER`, `UID`, `SYSDATE`,
     `ORA_INVOKING_USER`, `ORA_DATABASE_NAME`, …), and doesn't read a
     `generated/schema` over 20,000 files or 64 MB (`data/catalog_source.py`).
+  - **The database's own catalog fills the knowledge base's gaps.** That
+    catalog is an export refreshed by hand, so a table added since isn't in
+    it. Unless `catalog_dir` is set, the real DataLab also reads the
+    database's catalog views for the allowed schemas at startup and once a
+    day (`all_objects`, `all_tab_columns`, comments and primary keys:
+    metadata only, never a row; `data/catalog_gaps.py`), and adds the tables
+    and columns the knowledge base doesn't have. The knowledge base wins
+    wherever both have something. Those names come from Oracle itself, under
+    the allowed schemas, and pass the same name checks as a catalog file's
+    (plain table names, no over-long or quoted column names, no built-ins'
+    names). Settings → About lists what came from the database, so the
+    maintainer knows to refresh the knowledge base.
   - Allowed without a catalog column: Oracle's pseudo-columns (`ROWNUM`,
     `LEVEL`, `USER`, `SYSDATE`, …). All are reserved words, and the Oracle
     test checks none of them can be taken over.

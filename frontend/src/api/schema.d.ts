@@ -2837,6 +2837,7 @@ export interface components {
             detail: string | null;
             /** Source */
             source?: ("setting" | "knowledge" | "data folder") | null;
+            from_database?: components["schemas"]["DatabaseGapsOut"] | null;
         };
         /** CatalogTable */
         CatalogTable: {
@@ -3190,6 +3191,17 @@ export interface components {
             enabled_roles: string[];
             /** Read Only */
             read_only: boolean | null;
+        };
+        /** DatabaseGapsOut */
+        DatabaseGapsOut: {
+            /** Tables */
+            tables: string[];
+            /** Columns */
+            columns: number;
+            /** Read At */
+            read_at: string | null;
+            /** Problem */
+            problem: string | null;
         };
         /** DeliverEdit */
         DeliverEdit: {
