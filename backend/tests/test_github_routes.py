@@ -60,7 +60,8 @@ def test_status_says_who_is_signed_in_and_for_which_repos(tmp_path, signed_in):
         tmp_path, knowledge="SripadaLab-UM/ihs-knowledge", pipelines="SripadaLab-UM/ihs-pipelines"
     ) as client:
         status = client.get("/api/github/status").json()
-        assert status["signed_in"] and status["account"] == {"login": "pat-tester", "name": "Pat Tester"}
+        assert status["signed_in"]
+        assert status["account"] == {"login": "pat-tester", "name": "Pat Tester"}
         assert [r["area"] for r in status["repos"]] == ["knowledge", "pipelines"]
         assert client.post("/api/github/sign-out").json()["state"] == "signed out"
         assert client.get("/api/github/status").json()["signed_in"] is False
