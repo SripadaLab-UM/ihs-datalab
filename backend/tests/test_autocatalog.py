@@ -205,6 +205,7 @@ def test_a_first_start_builds_the_catalog_and_the_next_one_loads_it(
             "tables": len(sample_catalog()),
             "detail": None,
             "source": "data folder",
+            "from_database": None,
         }
         health = client.get("/api/health").json()
         assert health["catalog_tables"] == len(sample_catalog())
