@@ -22,7 +22,7 @@ from datalab.repos.git import (
 )
 from tests.kb_fixtures import Remote, sample_kb
 
-ME = Identity("Yu Fang", "42+yfang@users.noreply.github.com")
+ME = Identity("Pat Tester", "42+pat-tester@users.noreply.github.com")
 BACKEND = Path(__file__).resolve().parents[1]
 
 
@@ -161,7 +161,7 @@ def test_commits_are_built_without_touching_the_checkout(clone, remote):
     assert clone.show(commit, "qc/midnight-sleep.md") is None
     assert clone.changed_paths(head, commit) == ["qc/midnight-sleep.md", "qc/new.md"]
     author = clone.text("log", "-1", "--format=%an <%ae>|%P", commit)
-    assert author == f"Yu Fang <{ME.email}>|{head}"
+    assert author == f"Pat Tester <{ME.email}>|{head}"
     assert clone.text("status", "--porcelain") == ""
     with pytest.raises(GitError):
         clone.commit_files(head, {"../escape.md": b"x"}, "m", ME)

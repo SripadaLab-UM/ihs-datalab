@@ -27,7 +27,7 @@ vi.mock("@/components/editor/CodeEditor", () => ({
 
 const status: KnowledgeStatus = {
   available: true, repo: "in sync", name: "SripadaLab-UM/ihs-knowledge", signed_in: true,
-  account: { login: "yfang", name: "Yu Fang" }, head: "abc", last_sync: null, last_error: null,
+  account: { login: "pat-tester", name: "Pat Tester" }, head: "abc", last_sync: null, last_error: null,
   ahead: 0, behind: 0, message: null,
 }; // prettier-ignore
 
@@ -58,7 +58,7 @@ function detail(more: { status?: string; files?: ProposalFile[]; findings?: Prop
     proposal: {
       id: "kp_1", conversation_id: "c_1", status: (more.status ?? "open") as never, created_at: "", updated_at: "",
       turn: 1, base: "abc", files: [], refused: [], result: more.result ?? null, commit: more.commit ?? null,
-      decided_by: more.commit ? "yfang" : null,
+      decided_by: more.commit ? "pat-tester" : null,
     },
     files: more.files ?? [file("qc/wear-time.md", { change: "added", before: null }), file("sources/fitbit.md", { flags: ["status: reviewed → draft"] })],
     findings: more.findings ?? [],
@@ -119,7 +119,7 @@ describe("an open proposal", () => {
     expect(await screen.findByText("saved and shared")).toBeTruthy();
     const link = screen.getByRole("link", { name: /Commit bc2ac1b on GitHub/ });
     expect(link.getAttribute("href")).toBe("https://github.com/SripadaLab-UM/ihs-knowledge/commit/bc2ac1b0aa");
-    expect(screen.getByText(/by @yfang/)).toBeTruthy();
+    expect(screen.getByText(/by @pat-tester/)).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Save & share" })).toBeNull();
   });
 

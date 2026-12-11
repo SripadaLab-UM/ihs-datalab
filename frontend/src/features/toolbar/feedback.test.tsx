@@ -39,11 +39,11 @@ const CONTENTS = {
   manifest: '{\n  "files": []\n}\n',
 };
 const EMAIL = {
-  contact: "Ali <ali@umich.edu>",
-  to: "ali@umich.edu",
+  contact: "Ali <ali@example.edu>",
+  to: "ali@example.edu",
   subject: `DataLab report ${ID}`,
   body: `Please find DataLab report ${ID} attached.\n\nAttach the file: ${ID}.zip`,
-  mailto: `mailto:ali@umich.edu?subject=DataLab%20report%20${ID}&body=x`,
+  mailto: `mailto:ali@example.edu?subject=DataLab%20report%20${ID}&body=x`,
 };
 
 function report(change: Partial<SupportReportDetail> = {}): SupportReportDetail {
@@ -322,7 +322,7 @@ it("a folder copy says saved to the folder, and who uploads it: never delivered"
   expect(folder.textContent).not.toMatch(/deliver/i);
   // Next: email it, with the file's full path to find it.
   expect(folder).toHaveTextContent(DROPBOX_FOLDER.file);
-  expect(folder).toHaveTextContent("Next: email this file to Ali <ali@umich.edu>.");
+  expect(folder).toHaveTextContent("Next: email this file to Ali <ali@example.edu>.");
   expect(within(folder).getByRole("link", { name: "Write the email" })).toHaveAttribute("href", EMAIL.mailto);
   expect(folder).toHaveTextContent("Attach the file yourself: an email link can't attach it.");
   expect(STATE_WORDS.saved_to_folder).not.toMatch(/deliver/i);

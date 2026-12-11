@@ -106,9 +106,9 @@ def test_a_persons_edit_is_kept_on_this_computer_then_shared_like_a_proposal(lab
     assert lab.remote.show(STEPS) == NEW_STEPS.rstrip("\n")
     assert done["commit"] == lab.remote.head()
     [line] = lab.remote.log("%an <%ae>|%s")[:1]
-    assert line == "Yu Fang <42+yfang@users.noreply.github.com>|Pipelines: steps.R"
+    assert line == "Pat Tester <42+pat-tester@users.noreply.github.com>|Pipelines: steps.R"
     message = git("log", "-1", "--format=%B", "main", cwd=lab.remote.bare)
-    assert "Edited by hand and saved in DataLab by Yu Fang (@yfang)." in message
+    assert "Edited by hand and saved in DataLab by Pat Tester (@pat-tester)." in message
     assert f"DataLab-Edit: {edit['id']}" in message
     assert f"DataLab-Tests: {done['result']['test']}" in message
     assert len(lab.sandbox.steps) == 1  # the tests ran before the push

@@ -159,7 +159,7 @@ class SupportGitHubSendOut(BaseModel):
 class SupportEmailOut(BaseModel):
     """ "Email this file to …": a mailto: link can't attach the file, so it says to."""
 
-    contact: str | None  # "Ali <ali@umich.edu>", as the lab settings say
+    contact: str | None  # "Ali <ali@example.edu>", as the lab settings say
     to: str | None
     subject: str  # "DataLab report DL-…"
     body: str  # the report ID, the file to attach, and the summary: never the diagnostics

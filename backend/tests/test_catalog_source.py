@@ -40,7 +40,7 @@ COLUMN_SQL = (
     "SELECT RECORD_DATE, TRACKERSTEPS FROM IHS_2025.VFITBITDAILYDATA "
     "WHERE PARTICIPANTIDENTIFIER = :pid"
 )
-ME = Account("yfang", 42, "Yu Fang")
+ME = Account("pat-tester", 42, "Pat Tester")
 
 
 def fitbit(schema: str = "IHS_2025", *columns: str) -> TableInfo:

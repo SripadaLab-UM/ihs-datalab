@@ -26,7 +26,7 @@ vi.mock("@/components/editor/CodeEditor", () => ({
 
 const status = (more: Partial<KnowledgeStatus> = {}): KnowledgeStatus => ({
   available: true, repo: "in sync", name: "SripadaLab-UM/ihs-knowledge", signed_in: true,
-  account: { login: "yfang", name: "Yu Fang" }, head: "abc1234def", last_sync: new Date().toISOString(),
+  account: { login: "pat-tester", name: "Pat Tester" }, head: "abc1234def", last_sync: new Date().toISOString(),
   last_error: null, ahead: 0, behind: 0, message: null, ...more,
 }); // prettier-ignore
 const entry = (path: string, place: string, title: string, more: Partial<KbEntry> = {}): KbEntry => ({
@@ -47,7 +47,7 @@ const PAGES: Record<string, KbPage> = {
     front_matter: {
       id: "fitbit", kind: "source", status: "reviewed", summary: "Fitbit trackers, daily summaries from 2021 on.",
       evidence: [{ schema: "IHS_2025.VFITBITDAILYDATA.TRACKERSTEPS" }], limitations: ["Wear time isn't recorded."],
-      related: ["qc/midnight-sleep"], cohorts: [2025], reviewed_by: "yfang", reviewed_on: "2026-09-01",
+      related: ["qc/midnight-sleep"], cohorts: [2025], reviewed_by: "pat-tester", reviewed_on: "2026-09-01",
     },
     body: "\n# Fitbit\n\nSee [the sleep rule](../qc/midnight-sleep.md).\n",
   },
@@ -116,7 +116,7 @@ it("shows a page's front matter as facts and its text as Markdown, and follows l
   expect(await screen.findByRole("heading", { name: "Fitbit" })).toBeTruthy();
   expect(screen.getByText("Fitbit trackers, daily summaries from 2021 on.")).toBeTruthy();
   expect(screen.getByText("reviewed")).toBeTruthy();
-  expect(screen.getByText("Reviewed by @yfang on 2026-09-01")).toBeTruthy();
+  expect(screen.getByText("Reviewed by @pat-tester on 2026-09-01")).toBeTruthy();
   expect(screen.getByText("IHS_2025.VFITBITDAILYDATA.TRACKERSTEPS")).toBeTruthy();
   expect(screen.getByText("Wear time isn't recorded.")).toBeTruthy();
   expect(screen.getByRole("link", { name: /On GitHub/ }).getAttribute("href")).toBe(
@@ -165,7 +165,7 @@ it("before signing in, sends the person to Settings", async () => {
 
 it("shows recent changes, with links to GitHub and to the pages", async () => {
   vi.mocked(knowledgeApi.history).mockResolvedValue([
-    { commit: "bc2ac1b0aa", author: "Yu Fang", date: new Date().toISOString(), subject: "Knowledge: qc/midnight-sleep", paths: ["qc/midnight-sleep.md", "index.md"], changed: 3 },
+    { commit: "bc2ac1b0aa", author: "Pat Tester", date: new Date().toISOString(), subject: "Knowledge: qc/midnight-sleep", paths: ["qc/midnight-sleep.md", "index.md"], changed: 3 },
   ]);
   show();
   fireEvent.click(await screen.findByRole("tab", { name: "Recent changes" }));

@@ -179,7 +179,7 @@ def test_lab_skills_need_a_name_and_a_description():
         ("Participant SYN001 wore it on 3 nights.", "study_id"),
         ("SYN001 2025-03-14 slept 7.2 hours", "date_near_id"),
         ("id 48213377 dropped out", "study_id"),
-        ("Contact jane.doe@umich.edu for the file.", "email"),
+        ("Contact jane.doe@example.edu for the file.", "email"),
         ("Values: 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987", "numeric_list"),
     ],
 )
@@ -193,7 +193,7 @@ def test_things_that_look_like_ids_but_arent():
 See https://doi.org/10.1038/s41746-021-00400-z and 10.1000/xyz123456.
 code: ihs-pipelines@a1b2c3d4 ihsDataR/R/steps.R and reference/x.R#L120-188.
 About 5% of 1,234 nights (2024-2025) were missing; PHQ9 and GAD7 scores.
-Written by 42+yfang@users.noreply.github.com.
+Written by 42+pat-tester@users.noreply.github.com.
 """
     assert kb.data_findings("qc/x.md", text) == []
 
@@ -231,14 +231,14 @@ def test_only_limits_findings_to_the_changed_files():
 
 def test_review_fields_are_datalabs_to_set():
     old = FITBIT
-    agent = FITBIT.replace("reviewed_by: yfang", "reviewed_by: codex").replace(
+    agent = FITBIT.replace("reviewed_by: pat-tester", "reviewed_by: codex").replace(
         "status: reviewed", "status: draft"
     )
     flags = kb.review_changes(old, agent)
     assert any("status: reviewed → draft" in f for f in flags)
     assert any("reviewed_by" in f for f in flags)
     kept = kb.keep_review_fields(agent, old)
-    assert "reviewed_by: yfang" in kept and "codex" not in kept
+    assert "reviewed_by: pat-tester" in kept and "codex" not in kept
     new_page = page("x", "qc", "qc").replace("status: draft\n", "status: draft\nreviewed_by: ai\n")
     assert "reviewed_by" not in kb.keep_review_fields(new_page, None)
     stamped = kb.stamp_review(FITBIT, "ataxali", datetime.date(2026, 9, 27))
@@ -375,7 +375,7 @@ def test_front_matter_with_a_repeated_or_unplain_key_is_refused(trick):
 
 def test_status_and_review_fields_are_set_on_the_parsed_front_matter():
     draft = FITBIT.replace("status: reviewed\n", "status: draft\n").replace(
-        "reviewed_by: yfang\nreviewed_on: 2026-09-01\n", ""
+        "reviewed_by: pat-tester\nreviewed_on: 2026-09-01\n", ""
     )
     # A key the line match misses is still put back.
     quoted = draft.replace("status: draft\n", '"status": reviewed\n"reviewed_by": codex\n')
@@ -386,6 +386,6 @@ def test_status_and_review_fields_are_set_on_the_parsed_front_matter():
     # The plain case keeps the page's layout.
     plain = draft.replace("status: draft\n", "status: reviewed\n")
     assert kb.agents_text("sources/fitbit.md", plain, draft) == draft
-    stamped = kb.stamp_review(plain, "yfang", datetime.date(2026, 9, 27))
-    assert "reviewed_by: yfang\nreviewed_on: 2026-09-27\n" in stamped
-    assert kb.front_matter(stamped)[0]["reviewed_by"] == "yfang"  # type: ignore[index]
+    stamped = kb.stamp_review(plain, "pat-tester", datetime.date(2026, 9, 27))
+    assert "reviewed_by: pat-tester\nreviewed_on: 2026-09-27\n" in stamped
+    assert kb.front_matter(stamped)[0]["reviewed_by"] == "pat-tester"  # type: ignore[index]

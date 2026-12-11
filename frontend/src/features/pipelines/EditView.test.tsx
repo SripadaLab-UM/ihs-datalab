@@ -71,7 +71,7 @@ const STEPS = "ihsDataR/R/steps.R";
 const R = "weekly_steps <- function(x) x\n";
 const status: PipelinesStatus = {
   available: true, practice: false, repo: "in sync", name: "SripadaLab-UM/ihs-pipelines", signed_in: true,
-  account: { login: "yfang", name: "Yu Fang" }, head: "abc1234def", last_sync: "2026-09-27T10:00:00+00:00",
+  account: { login: "pat-tester", name: "Pat Tester" }, head: "abc1234def", last_sync: "2026-09-27T10:00:00+00:00",
   last_error: null, ahead: 0, behind: 0, message: null,
 }; // prettier-ignore
 const edit = (more: Partial<PipelineEdit> = {}): PipelineEdit => ({

@@ -28,7 +28,7 @@ vi.mock("@/components/editor/CodeEditor", () => ({
 
 const STATUS: KnowledgeStatus = {
   available: true, repo: "in sync", name: "SripadaLab-UM/ihs-knowledge", signed_in: true,
-  account: { login: "yfang", name: "Yu Fang" }, head: "abc1234def", last_sync: new Date().toISOString(),
+  account: { login: "pat-tester", name: "Pat Tester" }, head: "abc1234def", last_sync: new Date().toISOString(),
   last_error: null, ahead: 0, behind: 0, message: null,
 }; // prettier-ignore
 

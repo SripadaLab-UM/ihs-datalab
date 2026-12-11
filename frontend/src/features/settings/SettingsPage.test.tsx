@@ -237,7 +237,7 @@ it("the real profile offers every setting practice fixes", async () => {
     available: true,
     message: null,
     signed_in: true,
-    account: { login: "yfang", name: "Yu Fang" },
+    account: { login: "pat-tester", name: "Pat Tester" },
     repos: [{ area: "knowledge", name: "SripadaLab-UM/ihs-knowledge" }],
   });
   const view = show("/settings/connections");
@@ -248,7 +248,7 @@ it("the real profile offers every setting practice fixes", async () => {
   const database = screen.getByRole("region", { name: "The study database" });
   expect(within(database).getByRole("button", { name: "Replace password" })).toBeTruthy();
   const github = screen.getByRole("region", { name: "GitHub" });
-  expect(await within(github).findByText("Yu Fang")).toBeTruthy();
+  expect(await within(github).findByText("Pat Tester")).toBeTruthy();
   expect(within(github).getByRole("button", { name: "Switch account…" })).toBeTruthy();
   expect(within(github).getByRole("button", { name: "Sign out" })).toBeTruthy();
   expect(screen.queryByText(/Fixed on the practice/)).toBeNull();
