@@ -15,7 +15,7 @@ certifi==2026.7.22
     #   httpcore
     #   httpx
     #   requests
-cffi==2.1.1 ; platform_python_implementation != 'PyPy'
+cffi==2.1.1
     # via cryptography
 charset-normalizer==3.5.1
     # via
@@ -23,8 +23,6 @@ charset-normalizer==3.5.1
     #   requests
 cloudpickle==3.1.2
     # via joblib
-colorama==0.4.6 ; sys_platform == 'win32'
-    # via pytest
 colorcet==3.2.1
     # via -r requirements.in
 contourpy==1.4.0
@@ -39,7 +37,7 @@ et-xmlfile==2.0.0
     # via openpyxl
 fonttools==4.66.0
     # via matplotlib
-formulaic==1.2.2 ; python_full_version >= '3.14' or sys_platform != 'emscripten'
+formulaic==1.2.2
     # via statsmodels
 h11==0.16.0
     # via httpcore
@@ -54,7 +52,7 @@ idna==3.20
     #   requests
 iniconfig==2.3.0
     # via pytest
-interface-meta==2.0.1 ; python_full_version >= '3.14' or sys_platform != 'emscripten'
+interface-meta==2.0.1
     # via formulaic
 jinja2==3.1.6
     # via altair
@@ -142,13 +140,13 @@ polars-runtime-32==1.44.2
     # via polars
 pyarrow==25.0.1
     # via -r requirements.in
-pycparser==3.0 ; implementation_name != 'PyPy' and platform_python_implementation != 'PyPy'
+pycparser==3.0
     # via cffi
 pygments==2.21.0
     # via pytest
 pyparsing==3.3.3
     # via matplotlib
-pypdf==6.19.0
+pypdf==6.21.4
     # via -r requirements.in
 pypdfium2==5.13.0
     # via pdfplumber
@@ -192,11 +190,7 @@ six==1.17.0
     # via python-dateutil
 soupsieve==2.10
     # via beautifulsoup4
-statsmodels==0.14.4 ; python_full_version < '3.14' and sys_platform == 'emscripten'
-    # via
-    #   -r requirements.in
-    #   plotnine
-statsmodels==0.15.0 ; python_full_version >= '3.14' or sys_platform != 'emscripten'
+statsmodels==0.15.0
     # via
     #   -r requirements.in
     #   plotnine
@@ -206,22 +200,15 @@ threadpoolctl==3.7.0
     # via scikit-learn
 typing-extensions==4.16.0
     # via
-    #   altair
-    #   anyio
     #   beautifulsoup4
     #   formulaic
     #   python-docx
     #   python-pptx
-    #   referencing
-tzdata==2026.4 ; sys_platform == 'emscripten' or sys_platform == 'win32'
-    # via
-    #   mizani
-    #   pandas
 urllib3==2.8.0
     # via requests
 vl-convert-python==1.9.0.post1
     # via -r requirements.in
-wrapt==2.4.1 ; python_full_version >= '3.14' or sys_platform != 'emscripten'
+wrapt==2.4.1
     # via formulaic
 xlrd==2.0.2
     # via -r requirements.in
